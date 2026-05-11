@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xxx.compliance.mapper.AiModelConfigMapper">
+    <resultMap id="AiModelConfigMap" type="com.xxx.compliance.entity.AiModelConfig">
+        <id column="id" property="id" />
+        <result column="model_label" property="modelLabel" />
+        <result column="endpoint_id" property="endpointId" />
+        <result column="model_type" property="modelType" />
+        <result column="is_active" property="isActive" />
+    </resultMap>
+
+    <select id="selectActiveModels" resultMap="AiModelConfigMap">
+        SELECT id, model_label, endpoint_id, model_type, is_active
+        FROM t_ai_model_config
+        WHERE is_active = 1
+        ORDER BY id
+    </select>
+
+    <select id="selectById" resultMap="AiModelConfigMap">
+        SELECT id, model_label, endpoint_id, model_type, is_active
+        FROM t_ai_model_config
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByEndpointId" resultMap="AiModelConfigMap">
+        SELECT id, model_label, endpoint_id, model_type, is_active
+        FROM t_ai_model_config
+        WHERE endpoint_id = #{endpointId}
+    </select>
+
+    <select id="selectByModelType" resultMap="AiModelConfigMap">
+        SELECT id, model_label, endpoint_id, model_type, is_active
+        FROM t_ai_model_config
+        WHERE model_type = #{modelType} AND is_active = 1
+        ORDER BY id
+    </select>
+</mapper>

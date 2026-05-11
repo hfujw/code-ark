@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS `t_user` (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    phone VARCHAR(20),
+    role VARCHAR(20) NOT NULL DEFAULT 'user',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+
+CREATE TABLE IF NOT EXISTS t_chat_record (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    question TEXT,
+    chat_type VARCHAR(255),
+    answer TEXT,
+    ai_analysis TEXT,
+    used_model_label VARCHAR(255),
+    chat_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+    operator VARCHAR(50),
+    FOREIGN KEY (user_id) REFERENCES `t_user`(id) ON DELETE CASCADE
+);

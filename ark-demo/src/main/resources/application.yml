@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://182.92.169.199:3306/compliance_audit?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: 123456
+  sql:
+    init:
+      mode: never
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.xxx.compliance.entity
+  configuration:
+    map-underscore-to-camel-case: true
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    com.xxx.compliance.mapper: debug
